@@ -32,8 +32,8 @@ export default function JobDetailPage() {
   const isExpired = new Date(job.deadline) < new Date();
   const relatedJobs = jobs.filter(j => j.id !== job.id).slice(0, 3);
 
-  const handleApply = () => {
-    const res = applyJob(job.id, coverLetter);
+  const handleApply = async () => {
+    const res = await applyJob(job.id, coverLetter);
     if (res.success) {
       setShowSuccess(true);
       toast.success(res.message);
@@ -45,10 +45,10 @@ export default function JobDetailPage() {
     }
   };
 
-  const handleReport = () => {
+  const handleReport = async () => {
     if (!currentUser) { setAuthModal({ open: true, tab: 'login' }); return; }
     if (!reportReason.trim()) { toast.error('Vui lòng nhập lý do!'); return; }
-    addReport({ targetType: 'job', targetId: job.id, targetName: job.name, reason: reportReason });
+    await addReport({ targetType: 'job', targetId: job.id, targetName: job.name, reason: reportReason });
     toast.success('Đã gửi báo cáo!');
     setReportOpen(false);
     setReportReason('');

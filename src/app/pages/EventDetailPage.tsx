@@ -38,9 +38,9 @@ export default function EventDetailPage() {
   const fillPct = Math.min(100, Math.round((event.registeredCount / event.maxAttendees) * 100));
   const relatedEvents = events.filter(e => e.id !== event.id && e.category === event.category).slice(0, 3);
 
-  const handleRegister = () => {
+  const handleRegister = async () => {
     if (!currentUser) { setAuthModal({ open: true, tab: 'login' }); return; }
-    const res = registerEvent(event.id);
+    const res = await registerEvent(event.id);
     if (res.success) {
       setShowSuccess(true);
       toast.success(res.message);
@@ -50,10 +50,10 @@ export default function EventDetailPage() {
     }
   };
 
-  const handleReport = () => {
+  const handleReport = async () => {
     if (!currentUser) { setAuthModal({ open: true, tab: 'login' }); return; }
     if (!reportReason.trim()) { toast.error('Vui lòng nhập lý do!'); return; }
-    addReport({ targetType: 'event', targetId: event.id, targetName: event.name, reason: reportReason });
+    await addReport({ targetType: 'event', targetId: event.id, targetName: event.name, reason: reportReason });
     toast.success('Đã gửi báo cáo!');
     setReportOpen(false);
     setReportReason('');

@@ -20,15 +20,15 @@ export default function HomePage() {
     { label: 'Điểm đoàn', value: '50+', icon: Star, color: 'from-amber-500 to-amber-600' },
   ];
 
-  const handleRegister = (eventId: string) => {
+  const handleRegister = async (eventId: string) => {
     if (!currentUser) { setAuthModal({ open: true, tab: 'login' }); return; }
-    const res = registerEvent(eventId);
+    const res = await registerEvent(eventId);
     res.success ? toast.success(res.message) : toast.error(res.message);
   };
 
-  const handleApply = (jobId: string) => {
+  const handleApply = async (jobId: string) => {
     if (!currentUser) { setAuthModal({ open: true, tab: 'login' }); return; }
-    const res = applyJob(jobId);
+    const res = await applyJob(jobId);
     res.success ? toast.success(res.message) : toast.error(res.message);
   };
 

@@ -37,6 +37,10 @@ def init_db() -> None:
     id TEXT PRIMARY KEY,
     img TEXT NOT NULL,
     category TEXT NOT NULL,
+    field TEXT NOT NULL DEFAULT '',
+    locationType TEXT NOT NULL DEFAULT '',
+    benefitType TEXT NOT NULL DEFAULT '',
+    formatType TEXT NOT NULL DEFAULT '',
     name TEXT NOT NULL,
     address TEXT NOT NULL,
     hours INTEGER NOT NULL,
@@ -57,6 +61,10 @@ def init_db() -> None:
     img TEXT NOT NULL,
     name TEXT NOT NULL,
     company TEXT NOT NULL,
+    field TEXT NOT NULL DEFAULT '',
+    locationType TEXT NOT NULL DEFAULT '',
+    benefitType TEXT NOT NULL DEFAULT '',
+    formatType TEXT NOT NULL DEFAULT '',
     location TEXT NOT NULL,
     targetAudience TEXT NOT NULL,
     type TEXT NOT NULL,
@@ -115,9 +123,23 @@ def init_db() -> None:
   conn = connect()
   try:
     conn.executescript(schema_sql)
+    _ensure_column(conn, "events", "field", "TEXT NOT NULL DEFAULT ''")
+    _ensure_column(conn, "events", "locationType", "TEXT NOT NULL DEFAULT ''")
+    _ensure_column(conn, "events", "benefitType", "TEXT NOT NULL DEFAULT ''")
+    _ensure_column(conn, "events", "formatType", "TEXT NOT NULL DEFAULT ''")
+    _ensure_column(conn, "jobs", "field", "TEXT NOT NULL DEFAULT ''")
+    _ensure_column(conn, "jobs", "locationType", "TEXT NOT NULL DEFAULT ''")
+    _ensure_column(conn, "jobs", "benefitType", "TEXT NOT NULL DEFAULT ''")
+    _ensure_column(conn, "jobs", "formatType", "TEXT NOT NULL DEFAULT ''")
     conn.commit()
   finally:
     conn.close()
+
+
+def _ensure_column(conn: sqlite3.Connection, table: str, column: str, definition: str) -> None:
+  existing_columns = {row["name"] for row in conn.execute(f"PRAGMA table_info({table})").fetchall()}
+  if column not in existing_columns:
+    conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
 
 
 def iter_rows(conn: sqlite3.Connection, query: str, params: tuple = ()) -> Iterator[sqlite3.Row]:

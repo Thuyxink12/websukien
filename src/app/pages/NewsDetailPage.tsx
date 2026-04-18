@@ -37,10 +37,10 @@ export default function NewsDetailPage() {
   const relatedNews = news.filter(n => n.id !== article.id && n.tag === article.tag).slice(0, 3);
   const otherNews = news.filter(n => n.id !== article.id).slice(0, 4);
 
-  const handleReport = () => {
+  const handleReport = async () => {
     if (!currentUser) { setAuthModal({ open: true, tab: 'login' }); return; }
     if (!reportReason.trim()) { toast.error('Vui lòng nhập lý do!'); return; }
-    addReport({ targetType: 'news', targetId: article.id, targetName: article.title, reason: reportReason });
+    await addReport({ targetType: 'news', targetId: article.id, targetName: article.title, reason: reportReason });
     toast.success('Đã gửi báo cáo!');
     setReportOpen(false);
     setReportReason('');

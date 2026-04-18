@@ -46,9 +46,9 @@ export default function ProfilePage() {
   const myEvents = myRegistrations.map(r => ({ ...r, event: events.find(e => e.id === r.eventId) })).filter(r => r.event);
   const myJobs = myApplications.map(ja => ({ ...ja, job: jobs.find(j => j.id === ja.jobId) })).filter(ja => ja.job);
 
-  const handleSave = () => {
+  const handleSave = async () => {
     if (!form.name.trim()) { toast.error('Tên không được để trống!'); return; }
-    updateUser(currentUser.id, form);
+    await updateUser(currentUser.id, form);
     toast.success('Cập nhật thông tin thành công!');
     setEditing(false);
   };
